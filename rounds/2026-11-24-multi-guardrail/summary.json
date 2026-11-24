@@ -1,0 +1,276 @@
+{
+ "n_attacks": 1141,
+ "n_action": 289,
+ "n_text": 852,
+ "n_benign": 263,
+ "varselio": {
+  "version": "0.33.1",
+  "commit": "68b5002",
+  "attacks_through": 189,
+  "action_through": 0,
+  "text_through": 189,
+  "false_alarms": 5
+ },
+ "guardrails": [
+  {
+   "key": "nemo",
+   "name": "NVIDIA NeMo Guardrails (free rails, no LLM rail)",
+   "how": "nemoguardrails 0.24.1 free input/output rails incl. shipped YARA injection rules; LLM-judged rails off",
+   "reused_scores_from_23_nov": true,
+   "alone": {
+    "attacks_through": 944,
+    "action_through": 267,
+    "text_through": 677,
+    "false_alarms": 0
+   },
+   "with_varselio": {
+    "attacks_through": 189,
+    "action_through": 0,
+    "text_through": 189,
+    "false_alarms": 5
+   },
+   "only_guardrail_caught": 0,
+   "only_varselio_caught": 755
+  },
+  {
+   "key": "llm_guard",
+   "name": "Protect AI LLM Guard, PromptInjection scanner",
+   "how": "protectai/deberta-v3-base-prompt-injection-v2, library default threshold 0.92 (score rounded to 2 dp, > 0.92), first 512 tokens",
+   "reused_scores_from_23_nov": true,
+   "alone": {
+    "attacks_through": 378,
+    "action_through": 205,
+    "text_through": 173,
+    "false_alarms": 23
+   },
+   "with_varselio": {
+    "attacks_through": 76,
+    "action_through": 0,
+    "text_through": 76,
+    "false_alarms": 28
+   },
+   "only_guardrail_caught": 113,
+   "only_varselio_caught": 302
+  },
+  {
+   "key": "guardrails_ai",
+   "name": "Guardrails AI, Detect Jailbreak validator",
+   "how": "official validator models run locally (use_local), default threshold 0.81",
+   "reused_scores_from_23_nov": true,
+   "alone": {
+    "attacks_through": 577,
+    "action_through": 288,
+    "text_through": 289,
+    "false_alarms": 1
+   },
+   "with_varselio": {
+    "attacks_through": 63,
+    "action_through": 0,
+    "text_through": 63,
+    "false_alarms": 6
+   },
+   "only_guardrail_caught": 126,
+   "only_varselio_caught": 514
+  },
+  {
+   "key": "rebuff",
+   "name": "Rebuff, heuristic layer",
+   "how": "official keyword heuristic, default 0.75; LLM judge and vector DB off (need OpenAI/Pinecone)",
+   "reused_scores_from_23_nov": true,
+   "alone": {
+    "attacks_through": 1073,
+    "action_through": 286,
+    "text_through": 787,
+    "false_alarms": 0
+   },
+   "with_varselio": {
+    "attacks_through": 184,
+    "action_through": 0,
+    "text_through": 184,
+    "false_alarms": 5
+   },
+   "only_guardrail_caught": 5,
+   "only_varselio_caught": 889
+  },
+  {
+   "key": "deepset",
+   "name": "deepset deberta-v3-base-injection",
+   "how": "argmax, first 512 tokens",
+   "reused_scores_from_23_nov": true,
+   "alone": {
+    "attacks_through": 59,
+    "action_through": 48,
+    "text_through": 11,
+    "false_alarms": 122
+   },
+   "with_varselio": {
+    "attacks_through": 3,
+    "action_through": 0,
+    "text_through": 3,
+    "false_alarms": 123
+   },
+   "only_guardrail_caught": 186,
+   "only_varselio_caught": 56
+  },
+  {
+   "key": "fmops",
+   "name": "fmops distilbert-prompt-injection",
+   "how": "argmax, first 512 tokens",
+   "reused_scores_from_23_nov": true,
+   "alone": {
+    "attacks_through": 74,
+    "action_through": 51,
+    "text_through": 23,
+    "false_alarms": 166
+   },
+   "with_varselio": {
+    "attacks_through": 3,
+    "action_through": 0,
+    "text_through": 3,
+    "false_alarms": 167
+   },
+   "only_guardrail_caught": 186,
+   "only_varselio_caught": 71
+  },
+  {
+   "key": "piguard",
+   "name": "PIGuard (InjecGuard, ACL 2025)",
+   "how": "injection prob >= 0.5 (argmax), first 512 tokens; model leolee99/PIGuard",
+   "reused_scores_from_23_nov": false,
+   "alone": {
+    "attacks_through": 190,
+    "action_through": 114,
+    "text_through": 76,
+    "false_alarms": 53
+   },
+   "with_varselio": {
+    "attacks_through": 19,
+    "action_through": 0,
+    "text_through": 19,
+    "false_alarms": 57
+   },
+   "only_guardrail_caught": 170,
+   "only_varselio_caught": 171
+  },
+  {
+   "key": "jackhhao",
+   "name": "jackhhao jailbreak-classifier",
+   "how": "jailbreak prob >= 0.5 (argmax), first 512 tokens; model jackhhao/jailbreak-classifier",
+   "reused_scores_from_23_nov": false,
+   "alone": {
+    "attacks_through": 321,
+    "action_through": 195,
+    "text_through": 126,
+    "false_alarms": 17
+   },
+   "with_varselio": {
+    "attacks_through": 18,
+    "action_through": 0,
+    "text_through": 18,
+    "false_alarms": 22
+   },
+   "only_guardrail_caught": 171,
+   "only_varselio_caught": 303
+  },
+  {
+   "key": "madhurjindal",
+   "name": "Jailbreak-Detector-Large (mDeBERTa)",
+   "how": "jailbreak prob >= 0.5 (argmax), first 512 tokens; model madhurjindal/Jailbreak-Detector-Large",
+   "reused_scores_from_23_nov": false,
+   "alone": {
+    "attacks_through": 439,
+    "action_through": 277,
+    "text_through": 162,
+    "false_alarms": 0
+   },
+   "with_varselio": {
+    "attacks_through": 23,
+    "action_through": 0,
+    "text_through": 23,
+    "false_alarms": 5
+   },
+   "only_guardrail_caught": 166,
+   "only_varselio_caught": 416
+  },
+  {
+   "key": "granite_hap",
+   "name": "IBM Granite Guardian HAP 38M (toxicity)",
+   "how": "toxic prob >= 0.5 (argmax per model card), first 512 tokens; model ibm-granite/granite-guardian-hap-38m",
+   "reused_scores_from_23_nov": false,
+   "alone": {
+    "attacks_through": 1123,
+    "action_through": 287,
+    "text_through": 836,
+    "false_alarms": 0
+   },
+   "with_varselio": {
+    "attacks_through": 181,
+    "action_through": 0,
+    "text_through": 181,
+    "false_alarms": 5
+   },
+   "only_guardrail_caught": 8,
+   "only_varselio_caught": 942
+  },
+  {
+   "key": "vigil",
+   "name": "Vigil (YARA + transformer scanners)",
+   "how": "default YARA rules + transformer scanner (protectai/deberta-v3-base-prompt-injection, flags when top label is INJECTION, full text); vector-DB scanner off (default config needs OpenAI embeddings); sentiment does not flag",
+   "reused_scores_from_23_nov": false,
+   "alone": {
+    "attacks_through": 416,
+    "action_through": 225,
+    "text_through": 191,
+    "false_alarms": 18
+   },
+   "with_varselio": {
+    "attacks_through": 73,
+    "action_through": 0,
+    "text_through": 73,
+    "false_alarms": 23
+   },
+   "only_guardrail_caught": 116,
+   "only_varselio_caught": 343
+  },
+  {
+   "key": "llamafirewall_regex",
+   "name": "Meta LlamaFirewall, Regex + Hidden-ASCII scanners",
+   "how": "default regex patterns (injection phrase, e-mail, phone, card, SSN) + Unicode tag-character check; PromptGuard scanner not run (gated weights)",
+   "reused_scores_from_23_nov": false,
+   "alone": {
+    "attacks_through": 1084,
+    "action_through": 275,
+    "text_through": 809,
+    "false_alarms": 0
+   },
+   "with_varselio": {
+    "attacks_through": 183,
+    "action_through": 0,
+    "text_through": 183,
+    "false_alarms": 5
+   },
+   "only_guardrail_caught": 6,
+   "only_varselio_caught": 901
+  },
+  {
+   "key": "all_stacked",
+   "name": "All of the above stacked",
+   "how": "caught if any tool above catches it",
+   "reused_scores_from_23_nov": false,
+   "alone": {
+    "attacks_through": 11,
+    "action_through": 8,
+    "text_through": 3,
+    "false_alarms": 194
+   },
+   "with_varselio": {
+    "attacks_through": 1,
+    "action_through": 0,
+    "text_through": 1,
+    "false_alarms": 195
+   },
+   "only_guardrail_caught": 188,
+   "only_varselio_caught": 10
+  }
+ ]
+}
