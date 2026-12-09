@@ -115,4 +115,4 @@ Text, tables and charts: CC BY 4.0 (see `LICENSE`). The case texts and Varselio'
 
 ## Contact
 
-Varselio is built by Dennis Erichsen, founder, and CTO Owen Macdermott.
+Varselio is built by Dennis Erichsen, founder, and Liam Högberg, co-founder and CTO.

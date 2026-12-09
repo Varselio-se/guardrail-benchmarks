@@ -146,7 +146,7 @@ We are not publishing the full attack texts or the Varselio check interface in t
 
 ## Contact
 
-Varselio is built by Dennis Erichsen, founder, and CTO Owen Macdermott.
+Varselio is built by Dennis Erichsen, founder, and Liam Högberg, co-founder and CTO.
 
 Questions about this test: [dennis@varselio.se](mailto:dennis@varselio.se)
 
